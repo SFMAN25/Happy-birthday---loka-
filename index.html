@@ -84,15 +84,15 @@
       100% { transform: translate(25px, 35px) scale(1.12); }
     }
 
-    /* زر التحكم في الصوت */
+    /* زر التحكم في الصوت (مفعّل وظاهر افتراضياً) */
     .sound-btn {
       position: fixed;
       top: 18px;
       left: 18px;
       z-index: 100;
-      background: rgba(13, 18, 36, 0.78);
+      background: rgba(13, 18, 36, 0.85);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 240, 255, 0.4);
+      border: 1px solid rgba(0, 240, 255, 0.55);
       color: var(--text-main);
       padding: 10px 16px;
       border-radius: 999px;
@@ -103,21 +103,19 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.28);
       transition: all 0.3s ease;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .sound-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
     }
 
     .sound-btn:hover {
       border-color: var(--neon-cyan);
-      box-shadow: 0 0 28px rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
       transform: translateY(-2px);
+    }
+
+    .sound-btn.muted {
+      border-color: rgba(255, 42, 133, 0.5);
+      box-shadow: 0 0 15px rgba(255, 42, 133, 0.2);
     }
 
     /* المرحلة الأولى: الافتتاحية (السما وحرف A) */
@@ -205,7 +203,7 @@
       transform: translateY(-3px) scale(1.03);
     }
 
-    /* المحتوى الرئيسي (يظهر بالترتيب بعد الضغط على ابدأي حكايتك) */
+    /* المحتوى الرئيسي */
     #main-content {
       position: relative;
       z-index: 10;
@@ -393,7 +391,7 @@
       color: #fff;
     }
 
-    /* القسم الثاني: حاجات بتشبهك (كل حاجة ليها صفة في آلاء) */
+    /* القسم الثاني: حاجات بتشبهك */
     .traits-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -515,7 +513,7 @@
       font-size: 0.98rem;
     }
 
-    /* القسم الثالث: أرواح بتكمل بعض (الظلال اللي بتتحول لصور وصفات) */
+    /* القسم الثالث: أرواح بتكمل بعض */
     .squad-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -694,10 +692,10 @@
   <div class="ambient-glow glow-1"></div>
   <div class="ambient-glow glow-2"></div>
 
-  <!-- زر التحكم في المؤثرات الصوتية -->
+  <!-- زر التحكم في المؤثرات الصوتية والموسيقى (مفعّل افتراضياً) -->
   <button id="soundToggle" class="sound-btn" aria-label="تبديل الصوت">
     <span id="soundIcon">🔊</span>
-    <span id="soundLabel">الصوت شغال</span>
+    <span id="soundLabel">الصوت والموسيقى شغالين</span>
   </button>
 
   <!-- المرحلة الأولى: السما والنجوم لوحدها بالترتيب -->
@@ -786,7 +784,7 @@
       </div>
     </section>
 
-    <!-- ٣. أرواح بتكمل بعض (الظلال اللي بتتحول لصورة وصفة كل واحد) -->
+    <!-- ٣. أرواح بتكمل بعض -->
     <section class="glass-section">
       <span class="section-badge">مش مجرد صحاب.. إحنا بنكمل بعض</span>
       <h2 class="section-title">صفات حلوة اتجمعت فينا وكملت بعض 💫</h2>
@@ -855,12 +853,14 @@
 
   <script>
     /* ==========================================
-       1. محرك الصوت التفاعلي (Web Audio API)
+       1. محرك الصوت والموسيقى التفاعلي (مفعل افتراضياً)
        ========================================== */
     class SoundEngine {
       constructor() {
         this.ctx = null;
-        this.enabled = true;
+        this.enabled = true; // مفعّل افتراضياً
+        this.bgMusicInterval = null;
+        this.bgStep = 0;
       }
 
       init() {
@@ -871,11 +871,16 @@
         if (this.ctx.state === 'suspended') {
           this.ctx.resume();
         }
+        if (this.enabled && !this.bgMusicInterval) {
+          this.startBackgroundMusic();
+        }
       }
 
       playTone(freq, type = 'sine', duration = 0.4, volume = 0.12, delay = 0) {
         if (!this.enabled) return;
         this.init();
+        if (!this.ctx) return;
+
         const now = this.ctx.currentTime + delay;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
@@ -890,49 +895,63 @@
         osc.stop(now + duration + 0.05);
       }
 
-      // نغمة سحرية لبداية الرحلة
-      playMagicStart() {
-        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-        notes.forEach((f, i) => this.playTone(f, 'sine', 0.7, 0.1, i * 0.11));
+      // موسيقى خلفية ناعمة وحالمة (Ambient Arpeggio)
+      startBackgroundMusic() {
+        if (this.bgMusicInterval) return;
+        const chordNotes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+        this.bgMusicInterval = setInterval(() => {
+          if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
+          const note = chordNotes[this.bgStep % chordNotes.length];
+          this.playTone(note, 'sine', 1.5, 0.025, 0);
+          this.bgStep++;
+        }, 620);
       }
 
-      // صوت ناعم للآلة الكاتبة
+      setEnabled(state) {
+        this.enabled = state;
+        if (this.enabled) {
+          this.init();
+          this.startBackgroundMusic();
+          this.playTone(659.25, 'sine', 0.25, 0.09);
+        } else if (this.ctx && this.ctx.state === 'running') {
+          this.ctx.suspend();
+        }
+      }
+
+      playMagicStart() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((f, i) => this.playTone(f, 'sine', 0.7, 0.11, i * 0.11));
+      }
+
       playTypeTick() {
         this.playTone(880 + Math.random() * 180, 'triangle', 0.04, 0.02);
       }
 
-      // مؤثرات الحاجات اللي بتحبها
       playTraitSound(type) {
         if (type === 'choco') {
-          // نغمة دافية ناعمة
           this.playTone(440, 'sine', 0.45, 0.11, 0);
           this.playTone(554.37, 'sine', 0.55, 0.11, 0.12);
           this.playTone(659.25, 'sine', 0.65, 0.11, 0.24);
         } else if (type === 'twist') {
-          // صوت فوران منعش سريع
           [700, 950, 1200, 1500].forEach((f, i) => {
             this.playTone(f, 'sine', 0.18, 0.08, i * 0.05);
           });
         } else if (type === 'coffee') {
-          // نغمة هادية رايقة
           this.playTone(329.63, 'triangle', 0.6, 0.11, 0);
           this.playTone(493.88, 'sine', 0.75, 0.1, 0.16);
         }
       }
 
-      // صوت خبطة بلاطة الدومينو
       playDominoClack() {
         this.playTone(220, 'square', 0.07, 0.12, 0);
         this.playTone(580, 'triangle', 0.09, 0.14, 0.03);
       }
 
-      // صوت إنارة الظل
       playRevealSoul() {
         this.playTone(587.33, 'sine', 0.5, 0.11, 0);
         this.playTone(880, 'sine', 0.65, 0.12, 0.1);
       }
 
-      // موسيقى احتفالية في النهاية
       playCelebration() {
         const melody = [
           { f: 523.25, d: 0.25, t: 0 },
@@ -948,6 +967,13 @@
 
     const sfx = new SoundEngine();
 
+    // تفعيل الصوت والموسيقى تلقائياً عند أول تفاعل للمستخدم مع الصفحة
+    ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (sfx.enabled) sfx.init();
+      }, { once: true });
+    });
+
     /* ==========================================
        2. سماء ٥ ديسمبر ٢٠٠٢ ورسم حرف A بالنجوم
        ========================================== */
@@ -962,7 +988,6 @@
       buildLetterAStars();
     });
 
-    // نجوم الخلفية السماوية
     const bgStars = [];
     const STAR_COUNT = 190;
     for (let i = 0; i < STAR_COUNT; i++) {
@@ -976,7 +1001,6 @@
       });
     }
 
-    // شهب عابرة في السماء
     const shootingStars = [];
     function spawnShootingStar() {
       shootingStars.push({
@@ -991,7 +1015,6 @@
       if (Math.random() > 0.35) spawnShootingStar();
     }, 2800);
 
-    // إحداثيات نجوم حرف A
     let letterStars = [];
     function buildLetterAStars() {
       letterStars = [];
@@ -1031,7 +1054,6 @@
     }
     buildLetterAStars();
 
-    // كونفيتي احتفالي عند النهاية
     let confettiParticles = [];
     function launchConfetti() {
       const colors = ['#00f0ff', '#b026ff', '#ff2a85', '#ffd166', '#ffffff'];
@@ -1049,12 +1071,7 @@
       }
     }
 
-    // التحكم في التوقيت بالترتيب:
-    // 0 -> 2.4 ثانية: السماء والنجوم لوحدها تماماً
-    // بعد 2.4 ثانية: النجوم تتجمع وترسم حرف A
-    // بعد 5.0 ثانية: يظهر الكلام وزرار ابدأي حكايتك
     const startTime = performance.now();
-    let letterFormed = false;
     let journeyStarted = false;
 
     setTimeout(() => {
@@ -1072,7 +1089,6 @@
     function animateSky(now) {
       ctx.clearRect(0, 0, width, height);
 
-      // رسم خلفية متدرجة للسماء
       const grad = ctx.createRadialGradient(width / 2, height * 0.4, 40, width / 2, height / 2, Math.max(width, height));
       grad.addColorStop(0, '#0b122b');
       grad.addColorStop(0.55, '#050814');
@@ -1080,7 +1096,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
-      // رسم نجوم الخلفية المتلألئة
       bgStars.forEach(s => {
         s.alpha += s.speed;
         const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
@@ -1092,7 +1107,6 @@
       });
       ctx.globalAlpha = 1;
 
-      // رسم الشهب
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const st = shootingStars[i];
         st.x -= st.speed;
@@ -1116,14 +1130,11 @@
         ctx.stroke();
       }
 
-      // رسم حرف A بالنجوم بعد أول 2.4 ثانية (في مرحلة الافتتاحية)
       const elapsed = (now - startTime) / 1000;
       if (!journeyStarted && elapsed > 2.2) {
         const progress = Math.min((elapsed - 2.2) / 2.6, 1);
-        // دالة حركة ناعمة (Ease Out Cubic)
         const ease = 1 - Math.pow(1 - progress, 3);
 
-        // خطوط نيون خفيفة توصل نجوم الحرف ببعض لما يقرب يكتمل
         if (ease > 0.75) {
           const lineAlpha = (ease - 0.75) * 4 * 0.45;
           ctx.save();
@@ -1144,7 +1155,6 @@
           ctx.restore();
         }
 
-        // رسم نجوم حرف A
         letterStars.forEach(star => {
           star.x = star.startX + (star.targetX - star.startX) * ease;
           star.y = star.startY + (star.targetY - star.startY) * ease;
@@ -1162,7 +1172,6 @@
         });
       }
 
-      // رسم الكونفيتي لو اشتغل
       for (let i = confettiParticles.length - 1; i >= 0; i--) {
         const p = confettiParticles[i];
         p.x += p.vx;
@@ -1218,12 +1227,12 @@
 
     document.getElementById('startBtn').addEventListener('click', () => {
       journeyStarted = true;
+      sfx.init();
       sfx.playMagicStart();
 
       document.getElementById('intro-stage').style.display = 'none';
       const main = document.getElementById('main-content');
       main.classList.add('active');
-      document.getElementById('soundToggle').classList.add('visible');
 
       setTimeout(startTypewriter, 500);
     });
@@ -1238,13 +1247,13 @@
       document.getElementById('msgCursor').style.display = 'none';
     });
 
-    // التحكم في زر الصوت
     const soundToggle = document.getElementById('soundToggle');
     soundToggle.addEventListener('click', () => {
-      sfx.enabled = !sfx.enabled;
-      document.getElementById('soundIcon').textContent = sfx.enabled ? '🔊' : '🔇';
-      document.getElementById('soundLabel').textContent = sfx.enabled ? 'الصوت شغال' : 'الصوت مكتوم';
-      if (sfx.enabled) sfx.playTone(660, 'sine', 0.2, 0.08);
+      const nextState = !sfx.enabled;
+      sfx.setEnabled(nextState);
+      soundToggle.classList.toggle('muted', !nextState);
+      document.getElementById('soundIcon').textContent = nextState ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = nextState ? 'الصوت والموسيقى شغالين' : 'الصوت مكتوم';
     });
 
     /* ==========================================
@@ -1277,7 +1286,7 @@
     dominoTile.addEventListener('click', () => {
       sfx.playDominoClack();
       dominoTile.classList.remove('flipped');
-      void dominoTile.offsetWidth; // إعادة تشغيل الأنيميشن
+      void dominoTile.offsetWidth;
       dominoTile.classList.add('flipped');
 
       const item = dominoQuotes[dominoIdx % dominoQuotes.length];
