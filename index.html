@@ -1,0 +1,1606 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد ميلاد آلاء ✨ سماء ٥ ديسمبر وحرف A</title>
+  <!-- خط كايرو وخط تجوال لدعم عربي أنيق وعصري -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#060712',
+            deepcard: '#0c0f24',
+            neonCyan: '#22d3ee',
+            neonPink: '#f472b6',
+            neonGold: '#fbbf24',
+            neonViolet: '#a855f7',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* إعدادات عامة وتنسيقات النيون والزجاج */
+    :root {
+      --bg-dark: #050611;
+      --cyan: #22d3ee;
+      --pink: #f472b6;
+      --gold: #fbbf24;
+      --violet: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: #f8fafc;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.11), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(244, 114, 182, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.08), transparent 45%),
+        var(--bg-dark);
+    }
+
+    /* خلفية الكانفاس الخاصة بالنجوم وحرف A */
+    #starCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    /* كانفاس الاحتفال بالكونفيتي في النهاية */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    /* طبقة المحتوى فوق النجوم */
+    .app-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* كروت زجاجية فخمة مع إضاءة نيون */
+    .glass-card {
+      background: rgba(13, 17, 38, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 1.5rem;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .neon-border-cyan {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow:
+        0 0 25px rgba(34, 211, 238, 0.18),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .neon-border-pink {
+      border-color: rgba(244, 114, 182, 0.45);
+      box-shadow:
+        0 0 25px rgba(244, 114, 182, 0.18),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .neon-border-gold {
+      border-color: rgba(251, 191, 36, 0.45);
+      box-shadow:
+        0 0 25px rgba(251, 191, 36, 0.16),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* توهج النصوص النيونية */
+    .neon-text-cyan {
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.75), 0 0 28px rgba(34, 211, 238, 0.35);
+    }
+
+    .neon-text-pink {
+      text-shadow: 0 0 12px rgba(244, 114, 182, 0.75), 0 0 28px rgba(244, 114, 182, 0.35);
+    }
+
+    .neon-text-gold {
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.75), 0 0 28px rgba(251, 191, 36, 0.35);
+    }
+
+    /* أزرار نيون تفاعلية */
+    .neon-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .neon-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+    }
+
+    .neon-btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    /* حركة قلب بلاطة الدومينو ثلاثية الأبعاد */
+    .flip-scene {
+      perspective: 1200px;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* نقاط بلاطة الدومينو */
+    .pip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 6px;
+      width: 64px;
+      height: 64px;
+      place-items: center;
+    }
+
+    .pip-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: #fef08a;
+      box-shadow: 0 0 10px #fbbf24, 0 0 20px rgba(251, 191, 36, 0.7);
+    }
+
+    /* مؤشر الآلة الكاتبة */
+    .typewriter-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-right: 3px;
+      color: var(--pink);
+      animation: blinkCursor 0.85s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* نبض ناعم للبرواز الزجاجي */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* تنسيق الظلال للشلة */
+    .silhouette-img {
+      filter: brightness(0) contrast(1.25) drop-shadow(0 0 14px rgba(34, 211, 238, 0.35));
+      transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s ease;
+    }
+
+    .squad-card.revealed .silhouette-img {
+      filter: brightness(1) contrast(1.04) drop-shadow(0 0 18px rgba(244, 114, 182, 0.45));
+    }
+
+    .squad-card:hover .silhouette-img {
+      transform: scale(1.04);
+    }
+
+    /* شريط تمرير رفيع وأنيق */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #22d3ee, #f472b6);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="selection:bg-pink-500/30 selection:text-pink-200">
+  <!-- كانفاس سماء ٥ ديسمبر ٢٠٠٢ وحرف A التفاعلي -->
+  <canvas id="starCanvas" aria-label="سماء ٥ ديسمبر ٢٠٠٢ وحرف A"></canvas>
+
+  <!-- كانفاس الكونفيتي الاحتفالي -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- إشعار منبثق بديل لأي تنبيه تقليدي -->
+  <div id="toastBanner" role="status" aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 px-5 py-3 rounded-2xl glass-card neon-border-cyan text-sm sm:text-base text-cyan-100 font-semibold shadow-2xl max-w-[92vw] text-center">
+  </div>
+
+  <!-- شريط علوي ثابت للتحكم بالصوت والتنقل السريع -->
+  <header class="app-layer sticky top-0 z-30 px-4 sm:px-8 py-3.5 backdrop-blur-md bg-[#050611]/55 border-b border-white/10">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <!-- شارة التاريخ والبرج -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 font-black text-lg neon-text-cyan">
+          A
+        </span>
+        <div class="leading-tight">
+          <p class="text-xs sm:text-sm font-bold text-white">آلاء • ٥ / ١٢ / ٢٠٠٢</p>
+          <p class="text-[11px] text-amber-300/90">برج القوس • سماء الليلة المميزة</p>
+        </div>
+      </div>
+
+      <!-- أزرار تنقل سريعة في الشاشات المتوسطة والكبيرة + زر الصوت -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-slate-300">
+          <a href="#sky-hero" class="px-3 py-1.5 rounded-xl hover:bg-white/10 hover:text-cyan-300 transition">السماء وحرف A</a>
+          <a href="#alaa-spotlight" class="px-3 py-1.5 rounded-xl hover:bg-white/10 hover:text-pink-300 transition">كلمة لآلاء</a>
+          <a href="#rayqeen-station" class="px-3 py-1.5 rounded-xl hover:bg-white/10 hover:text-amber-300 transition">الدومينو وعصير حسن</a>
+          <a href="#squad-finale" class="px-3 py-1.5 rounded-xl hover:bg-white/10 hover:text-purple-300 transition">ظلال الشلة</a>
+        </nav>
+
+        <button id="soundToggleBtn" type="button" aria-pressed="false"
+          class="neon-btn flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-cyan-400/40 text-xs sm:text-sm font-bold text-cyan-200 cursor-pointer">
+          <span id="soundIcon" class="text-base">🔇</span>
+          <span id="soundLabel">تشغيل الصوت</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-layer max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-20 sm:space-y-28">
+
+    <!-- =====================================================================
+         القسم الأول: سماء ٥ ديسمبر ٢٠٠٢ وحرف A التفاعلي
+    ====================================================================== -->
+    <section id="sky-hero" class="min-h-[86vh] flex flex-col items-center justify-center text-center pt-8 sm:pt-12">
+      <div class="max-w-3xl mx-auto space-y-6 px-3">
+        <!-- شارة سماء برج القوس -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-200 text-xs sm:text-sm font-semibold">
+          <span>♐</span>
+          <span>خريطة سماء ٥ ديسمبر ٢٠٠٢ • كوكبة القوس (Sagittarius)</span>
+        </div>
+
+        <!-- عنوان رئيسي بحرف A المضيء -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight">
+          <span class="text-white">ليلة ميلاد </span>
+          <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-300 via-pink-400 to-amber-300 neon-text-cyan">آلاء</span>
+          <span class="inline-block mx-1 px-3 py-0.5 rounded-2xl border border-pink-400/50 bg-pink-500/10 text-pink-300 neon-text-pink">A</span>
+        </h1>
+
+        <!-- الجملة الافتتاحية المطلوبة -->
+        <p class="text-lg sm:text-2xl font-bold text-slate-100 leading-relaxed max-w-2xl mx-auto">
+          «في الليلة دي، السما كانت بتحتفل ببداية أجدع حكاية»
+        </p>
+
+        <p class="text-xs sm:text-sm text-slate-300/90 max-w-xl mx-auto leading-relaxed">
+          النجوم بتتجمع قدامك دلوقتي عشان ترسم أول حرف من اسمها <span class="text-cyan-300 font-bold">A</span>. اضغطي على حرف <span class="text-pink-300 font-bold">A</span> في السماء أو دوسي على الزرار تحت عشان يبدأ المشهد وتظهر صورة آلاء.
+        </p>
+
+        <!-- أزرار التحكم بالمشهد الافتتاحي -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-3">
+          <button id="startJourneyBtn" type="button"
+            class="neon-btn px-7 py-3.5 sm:px-9 sm:py-4 rounded-2xl bg-gradient-to-r from-cyan-500/30 via-pink-500/30 to-amber-500/30 hover:from-cyan-500/45 hover:to-pink-500/45 border border-cyan-300/70 text-white font-extrabold text-base sm:text-lg shadow-[0_0_30px_rgba(34,211,238,0.3)] cursor-pointer">
+            ✨ ابدأي رحلتك
+          </button>
+
+          <button id="toggleConstellationBtn" type="button"
+            class="neon-btn px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-amber-300/40 text-amber-200 font-bold text-xs sm:text-sm cursor-pointer">
+            ♐ إظهار/إخفاء خطوط القوس
+          </button>
+        </div>
+
+        <!-- مساحة تفاعلية شفافة تسمح بالنقر المباشر على حرف A في الكانفاس -->
+        <div class="pt-4">
+          <button id="canvasLetterTrigger" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/65 hover:bg-slate-900/90 border border-pink-400/40 text-pink-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+            <span>🌟</span>
+            <span>اضغطي هنا لتفجير النجوم حول حرف A والانتقال لصورة آلاء</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         القسم الثاني: البطل الرئيسي — صورة آلاء وكلام المعزة والجدعنة
+    ====================================================================== -->
+    <section id="alaa-spotlight" class="scroll-mt-24">
+      <div class="glass-card neon-border-pink p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- عمود صورة آلاء داخل برواز نيون زجاجي -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative float-slow w-64 sm:w-72 md:w-80 aspect-[3/4] rounded-3xl p-2 bg-gradient-to-br from-cyan-400/60 via-pink-500/60 to-amber-400/60 shadow-[0_0_45px_rgba(244,114,182,0.32)]">
+              <div class="relative w-full h-full rounded-[1.35rem] overflow-hidden bg-slate-950">
+                <img id="alaaMainImg"
+                  src="https://files.catbox.moe/jbmajo.jpg"
+                  alt="صورة آلاء في عيد ميلادها"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  loading="eager" />
+                <!-- تدرج سفلي أنيق للاسم -->
+                <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#050611] via-[#050611]/70 to-transparent">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-xl sm:text-2xl font-black text-white neon-text-pink">آلاء</p>
+                      <p class="text-xs text-cyan-200">٥ ديسمبر ٢٠٠٢ • صاحبة اليوم</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/20 border border-amber-300/50 text-amber-200">
+                      A
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- شرائط صفات سريعة -->
+            <div class="flex flex-wrap justify-center gap-2 mt-5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 border border-cyan-400/35 text-cyan-200">أخت وجدعة</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 border border-pink-400/35 text-pink-200">غلاوة خاصة</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 border border-amber-400/35 text-amber-200">ضحكتها بالدنيا</span>
+            </div>
+          </div>
+
+          <!-- عمود الرسالة بتأثير الآلة الكاتبة -->
+          <div class="lg:col-span-7 space-y-5 text-right">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-500/15 border border-pink-400/40 text-pink-200 text-xs sm:text-sm font-bold">
+              <span>🎂</span>
+              <span>كل سنة وإنتي طيبة يا أجدع آلاء</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl font-black text-white leading-snug">
+              مش مجرد صاحبة.. إنتي <span class="text-pink-300 neon-text-pink">أخت</span> و<span class="text-cyan-300 neon-text-cyan">سند</span> بجد
+            </h2>
+
+            <!-- صندوق نص الآلة الكاتبة -->
+            <div class="min-h-[210px] sm:min-h-[230px] p-5 sm:p-6 rounded-2xl bg-slate-950/65 border border-white/10 leading-loose text-base sm:text-lg text-slate-100 font-medium">
+              <p id="typewriterTarget" class="typewriter-cursor whitespace-pre-line"></p>
+            </div>
+
+            <!-- أزرار إعادة تشغيل الرسالة أو إظهارها كاملة -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="replayTypewriterBtn" type="button"
+                class="neon-btn px-5 py-2.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/50 text-pink-100 text-xs sm:text-sm font-bold cursor-pointer">
+                🔁 إعادة كتابة الرسالة
+              </button>
+              <button id="instantTypewriterBtn" type="button"
+                class="neon-btn px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs sm:text-sm font-bold cursor-pointer">
+                ⚡ إظهار الكلام كامل
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         القسم الثالث: محطة "الرايقين" — دومينو، خروجة، وعصير حسن
+    ====================================================================== -->
+    <section id="rayqeen-station" class="scroll-mt-24 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-bold">
+          🎲 محطة الرايقين
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white">
+          دومينو، خروجة، و<span class="text-amber-300 neon-text-gold">عصير حسن</span>
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300">
+          عشان فرحتك دايماً في الحاجات اللي بتحبيها وبتفرح قلبك.. اقلبي بلاطة الدومينو وجربي ركن عصير حسن.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+        <!-- بلاطة دومينو تفاعلية ثلاثية الأبعاد (5 | 6 / مستوحاة من 5 و 12) -->
+        <div class="lg:col-span-7 flip-scene">
+          <div id="dominoFlipCard" class="flip-card" role="button" tabindex="0" aria-label="اقلبي بلاطة الدومينو لفتح المفاجأة">
+
+            <!-- الوجه الأمامي لبلاطة الدومينو -->
+            <div class="flip-face glass-card neon-border-gold p-6 sm:p-8 flex flex-col justify-between items-center text-center">
+              <div class="w-full flex items-center justify-between text-xs text-amber-200/90 font-bold">
+                <span>بلاطة حظ ٥ / ١٢</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/40">اضغطي للقلب ↻</span>
+              </div>
+
+              <!-- جسم بلاطة الدومينو النيونية -->
+              <div class="my-4 w-44 sm:w-52 rounded-3xl bg-gradient-to-b from-slate-900 via-[#0d122b] to-slate-950 border-2 border-amber-300/70 shadow-[0_0_30px_rgba(251,191,36,0.28)] p-4 flex flex-col items-center gap-4">
+                <!-- النصف العلوي: 5 نقاط -->
+                <div class="pip-grid" id="dominoTopPips" aria-label="٥ نقاط"></div>
+
+                <!-- الخط الفاصل المضيء -->
+                <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_8px_#fbbf24]"></div>
+
+                <!-- النصف السفلي: 6 نقاط (وتُقرأ مع 5 و 6 في الحسابات/المجموع أو رمز تاريخ مميز) -->
+                <div class="pip-grid" id="dominoBottomPips" aria-label="٦ نقاط"></div>
+              </div>
+
+              <p class="text-sm sm:text-base font-bold text-amber-100">
+                «أول دور دومينو النهاردة يكسبك خروجة رايقة وعزومة من عند حسن»
+              </p>
+            </div>
+
+            <!-- الوجه الخلفي لبلاطة الدومينو: أمنية + دعوة خروجة وعصير حسن -->
+            <div class="flip-face flip-back glass-card neon-border-cyan p-6 sm:p-8 flex flex-col justify-between text-right bg-gradient-to-br from-[#0c162d]/95 via-[#13102b]/95 to-[#091522]/95">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-400/20 border border-cyan-300/50 text-cyan-200">
+                  🎟️ دعوة VIP لآلاء
+                </span>
+                <span class="text-xs text-slate-300">دوسي تاني للرجوع ↻</span>
+              </div>
+
+              <div class="space-y-3 my-4">
+                <h3 class="text-xl sm:text-2xl font-black text-white">
+                  أمنية السنة دي: <span class="text-cyan-300 neon-text-cyan">راحة بال وضحكة من القلب</span>
+                </h3>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                  متفقة ومضمونة: خروجة رايقة، ماتش دومينو بنظام "إنتي الكسبانة دايماً"، وأحلى كوباية عصير من <span class="text-amber-300 font-extrabold">عند حسن</span> على حسابي احتفالاً بيومك.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-amber-200 font-bold">
+                <span>🍹 عصير حسن • محطة الرايقين</span>
+                <span>٥ / ١٢</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- كارت تفاعلي لعصير حسن والخروجة -->
+        <div class="lg:col-span-5 glass-card neon-border-cyan p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-200 text-xs font-bold">
+              <span>🥤</span>
+              <span>مود عصير حسن</span>
+            </div>
+            <h3 class="text-2xl font-black text-white">
+              فريش، رايق، و<span class="text-cyan-300 neon-text-cyan">على مزاج آلاء</span>
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              من أكتر الحاجات اللي بتظبط المود في أي خروجة هي كوباية عصير مظبوطة من عند حسن. اختاري الفايب اللي يعجبك وجربي صوت الانتعاش:
+            </p>
+          </div>
+
+          <!-- أزرار نكهات/مودات عصير حسن -->
+          <div class="grid grid-cols-2 gap-2.5" id="juiceMoodsContainer">
+            <button type="button" data-juice="مانجا حسن المثلجة 🥭"
+              class="juice-btn neon-btn p-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-300/40 text-amber-100 text-xs sm:text-sm font-bold text-center cursor-pointer">
+              🥭 مانجا حسن
+            </button>
+            <button type="button" data-juice="فراولة فريش رايقة 🍓"
+              class="juice-btn neon-btn p-3 rounded-2xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-300/40 text-pink-100 text-xs sm:text-sm font-bold text-center cursor-pointer">
+              🍓 فراولة فريش
+            </button>
+            <button type="button" data-juice="قصب وليمون منعش 🍋"
+              class="juice-btn neon-btn p-3 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-300/40 text-cyan-100 text-xs sm:text-sm font-bold text-center cursor-pointer">
+              🍋 ليمون منعش
+            </button>
+            <button type="button" data-juice="كوكتيل الشلة الخاص 🍹"
+              class="juice-btn neon-btn p-3 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-300/40 text-purple-100 text-xs sm:text-sm font-bold text-center cursor-pointer">
+              🍹 كوكتيل الشلة
+            </button>
+          </div>
+
+          <!-- شاشة عرض الطلب الحالي من عند حسن -->
+          <div id="juiceOrderBox" class="p-4 rounded-2xl bg-slate-950/75 border border-cyan-400/30 text-center space-y-1">
+            <p class="text-xs text-cyan-300/85 font-semibold">طلبك الجاهز من عند حسن:</p>
+            <p id="juiceSelectedText" class="text-base sm:text-lg font-black text-white">مانجا حسن المثلجة 🥭</p>
+            <p id="juiceNoteText" class="text-xs text-slate-300">متسجل في أجندة الخروجة الجاية بإذن الله ✨</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         القسم الرابع: المفاجأة في الآخر — ظلال الشلة بعد الكلية
+    ====================================================================== -->
+    <section id="squad-finale" class="scroll-mt-24">
+      <div class="glass-card neon-border-pink p-6 sm:p-10 lg:p-12 space-y-8">
+
+        <!-- مقدمة المفاجأة -->
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <span class="inline-block px-4 py-1 rounded-full bg-purple-500/15 border border-purple-400/40 text-purple-200 text-xs sm:text-sm font-bold">
+            🌙 مفاجأة النهاية
+          </span>
+
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-snug">
+            اللي فضلوا مكملين بعد الكلية.. واللي دايماً في ضهرك
+          </h2>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            بعد الكلية ناس كتير بتتغير، بس الأربعة دول فضلوا واقفين جنب بعض. اضغطي على الزرار عشان تظهر الظلال، وبعدين نورِي كل ظل أو نوريهم كلهم مرة واحدة!
+          </p>
+
+          <!-- الزرار الرئيسي المطلوب لإظهار ظلال الشلة -->
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <button id="revealSilhouettesBtn" type="button"
+              class="neon-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500/30 via-purple-500/30 to-cyan-500/30 hover:from-pink-500/45 hover:to-cyan-500/45 border border-pink-300/70 text-white font-extrabold text-sm sm:text-base shadow-[0_0_25px_rgba(244,114,182,0.25)] cursor-pointer">
+              بس فرحتك متكملش من غير ناس معينة...
+            </button>
+
+            <button id="illuminateAllBtn" type="button"
+              class="hidden neon-btn px-6 py-3.5 rounded-2xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-100 font-extrabold text-sm sm:text-base cursor-pointer">
+              🌟 نور الذكريات
+            </button>
+          </div>
+        </div>
+
+        <!-- شبكة الظلال الأربعة (مخفية حتى الضغط على زر الظلال) -->
+        <div id="squadGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
+          <!-- يتم تعبئة الكروت ديناميكياً عبر الجافاسكريبت مع معالجة أخطاء الصور -->
+        </div>
+
+        <!-- رسالة ختامية للشلة -->
+        <div id="squadBlessingBox" class="hidden p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-pink-500/10 to-amber-500/10 border border-white/15 text-center space-y-2">
+          <p class="text-base sm:text-xl font-black text-white">
+            آلاء • هبة • محمد • عبدالرحمن
+          </p>
+          <p class="text-xs sm:text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            ربنا يديم صحبتنا ولمتنا الحلوة بعد الكلية، ويفرح قلبك دايماً يا آلاء في كل سنة جديدة من عمرك.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="app-layer border-t border-white/10 py-6 px-4 text-center text-xs sm:text-sm text-slate-400">
+    <p>صُنع بحب ومعزة خاصة لعيد ميلاد <span class="text-pink-300 font-bold">آلاء</span> • ٥ / ١٢ / ٢٠٠٢</p>
+  </footer>
+
+  <!-- =====================================================================
+       الجافاسكريبت الكامل: الكانفاس والنجوم، المؤثرات الصوتية، الدومينو، والشلة
+  ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // صورة احتياطية أنيقة في حال تعذر تحميل أي صورة خارجية
+      function createFallbackPortrait(label, accentColor) {
+        const safeText = encodeURIComponent(label);
+        const hex = accentColor.replace('#', '');
+        return `https://placehold.co/600x800/0b0f26/${hex}?text=${safeText}`;
+      }
+
+      // إظهار رسالة إشعار أنيقة بدون استخدام alert
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toastBanner');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        }, 3200);
+      }
+
+      // =====================================================================
+      // 1. مُركّب المؤثرات الصوتية والأجواء المدمج (Web Audio API)
+      // =====================================================================
+      const SoundEngine = {
+        ctx: null,
+        muted: true,
+        ambientStarted: false,
+        ambientGain: null,
+
+        ensureContext() {
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return null;
+              this.ctx = new AudioCtx();
+            }
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+            return this.ctx;
+          } catch (err) {
+            return null;
+          }
+        },
+
+        setMuted(shouldMute) {
+          this.muted = shouldMute;
+          const btn = document.getElementById('soundToggleBtn');
+          const icon = document.getElementById('soundIcon');
+          const label = document.getElementById('soundLabel');
+
+          if (!this.muted) {
+            const ctx = this.ensureContext();
+            if (ctx) {
+              this.startAmbientPad();
+              if (this.ambientGain) {
+                this.ambientGain.gain.setTargetAtTime(0.045, ctx.currentTime, 0.35);
+              }
+            }
+            if (btn) btn.setAttribute('aria-pressed', 'true');
+            if (icon) icon.textContent = '🔊';
+            if (label) label.textContent = 'الصوت شغال';
+          } else {
+            if (this.ctx && this.ambientGain) {
+              this.ambientGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+            }
+            if (btn) btn.setAttribute('aria-pressed', 'false');
+            if (icon) icon.textContent = '🔇';
+            if (label) label.textContent = 'تشغيل الصوت';
+          }
+        },
+
+        toggle() {
+          this.setMuted(!this.muted);
+        },
+
+        // نغمة خلفية هادئة وحالمة (Ambient Pad)
+        startAmbientPad() {
+          if (this.ambientStarted || !this.ctx) return;
+          this.ambientStarted = true;
+
+          try {
+            const master = this.ctx.createGain();
+            master.gain.value = this.muted ? 0.0001 : 0.045;
+            master.connect(this.ctx.destination);
+            this.ambientGain = master;
+
+            // ترددات ناعمة متناغمة (Fmaj7 / Dmin9 vibe)
+            const freqs = [174.61, 220.0, 261.63, 329.63];
+            freqs.forEach((f, idx) => {
+              const osc = this.ctx.createOscillator();
+              const filter = this.ctx.createBiquadFilter();
+              const oscGain = this.ctx.createGain();
+
+              osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+              osc.frequency.value = f;
+
+              filter.type = 'lowpass';
+              filter.frequency.value = 620;
+
+              oscGain.gain.value = 0.22 / freqs.length;
+
+              osc.connect(filter);
+              filter.connect(oscGain);
+              oscGain.connect(master);
+
+              osc.start();
+            });
+          } catch (e) {
+            // تجاهل آمن في حال حظر الصوت
+          }
+        },
+
+        // صوت ووش ولمعان الجزيئات عند الضغط على حرف A
+        playSparkleWhoosh() {
+          if (this.muted) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          try {
+            const now = ctx.currentTime;
+
+            // موجة صاعدة ناعمة (Whoosh)
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(260, now);
+            osc.frequency.exponentialRampToValueAtTime(920, now + 0.45);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.52);
+
+            // نغمات نجوم متلألئة
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, i) => {
+              const chime = ctx.createOscillator();
+              const cGain = ctx.createGain();
+              const startAt = now + 0.07 + i * 0.065;
+
+              chime.type = 'triangle';
+              chime.frequency.setValueAtTime(freq, startAt);
+
+              cGain.gain.setValueAtTime(0.001, startAt);
+              cGain.gain.linearRampToValueAtTime(0.08, startAt + 0.02);
+              cGain.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.35);
+
+              chime.connect(cGain);
+              cGain.connect(ctx.destination);
+              chime.start(startAt);
+              chime.stop(startAt + 0.37);
+            });
+          } catch (e) {}
+        },
+
+        // صوت خبطة بلاطة الدومينو على الترابيزة
+        playDominoClack() {
+          if (this.muted) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          try {
+            const now = ctx.currentTime;
+            // نبضة خشبية/صلبة سريعة
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(195, now);
+            osc.frequency.exponentialRampToValueAtTime(68, now + 0.09);
+
+            gain.gain.setValueAtTime(0.26, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.12);
+
+            // رنة خفيفة بعد الخبطة
+            const overtone = ctx.createOscillator();
+            const oGain = ctx.createGain();
+            overtone.type = 'sine';
+            overtone.frequency.setValueAtTime(540, now + 0.03);
+            overtone.frequency.exponentialRampToValueAtTime(360, now + 0.16);
+
+            oGain.gain.setValueAtTime(0.07, now + 0.03);
+            oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+
+            overtone.connect(oGain);
+            oGain.connect(ctx.destination);
+            overtone.start(now + 0.03);
+            overtone.stop(now + 0.18);
+          } catch (e) {}
+        },
+
+        // صوت منعش لعصير حسن
+        playJuiceChime() {
+          if (this.muted) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          try {
+            const now = ctx.currentTime;
+            const freqs = [587.33, 739.99, 880.0, 1174.66];
+            freqs.forEach((f, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              const t = now + idx * 0.055;
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, t);
+              osc.frequency.exponentialRampToValueAtTime(f * 1.04, t + 0.22);
+
+              gain.gain.setValueAtTime(0.001, t);
+              gain.gain.linearRampToValueAtTime(0.09, t + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.26);
+
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.28);
+            });
+          } catch (e) {}
+        },
+
+        // وتر احتفالي عند إظهار أو إنارة الشلة
+        playCelebrationChord() {
+          if (this.muted) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          try {
+            const now = ctx.currentTime;
+            const chord = [523.25, 659.25, 783.99, 987.77, 1318.51];
+            chord.forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              const start = now + i * 0.06;
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, start);
+
+              gain.gain.setValueAtTime(0.001, start);
+              gain.gain.linearRampToValueAtTime(0.09, start + 0.04);
+              gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.75);
+
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(start);
+              osc.stop(start + 0.78);
+            });
+          } catch (e) {}
+        }
+      };
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        SoundEngine.toggle();
+        showToast(SoundEngine.muted ? 'تم كتم المؤثرات الصوتية' : 'تم تشغيل المؤثرات الصوتية والأجواء ✨');
+      });
+
+      // =====================================================================
+      // 2. كانفاس سماء ٥ ديسمبر ٢٠٠٢ (كوكبة القوس + نجوم + شهب + حرف A)
+      // =====================================================================
+      const starCanvas = document.getElementById('starCanvas');
+      const sCtx = starCanvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let stars = [];
+      let shootingStars = [];
+      let burstParticles = [];
+      let showConstellation = true;
+      let letterACenter = { x: 0, y: 0, radius: 75 };
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      // نقاط كوكبة القوس (Sagittarius - Teapot asterism) بنسب مئوية من الشاشة
+      const sagittariusNodes = [
+        { nx: 0.14, ny: 0.24, label: 'Kaus Australis' },
+        { nx: 0.19, ny: 0.17, label: 'Kaus Media' },
+        { nx: 0.24, ny: 0.23, label: 'Kaus Borealis' },
+        { nx: 0.21, ny: 0.31, label: 'Alnasl' },
+        { nx: 0.28, ny: 0.29, label: 'Phi Sgr' },
+        { nx: 0.31, ny: 0.21, label: 'Ascella' },
+        { nx: 0.26, ny: 0.37, label: 'Tau Sgr' }
+      ];
+
+      const sagittariusEdges = [
+        [0, 1], [1, 2], [2, 3], [3, 0],
+        [2, 4], [4, 5], [3, 6], [6, 4]
+      ];
+
+      // توليد نقاط على شكل حرف A حول مركز الشاشة العلوية
+      function sampleLetterAPoints(count, cx, cy, scale) {
+        const pts = [];
+        // الضلع الأيسر للحرف A: من أسفل يسار (0.68, 0.88) إلى القمة (0.0, -0.85)
+        // الضلع الأيمن للحرف A: من القمة (0.0, -0.85) إلى أسفل يمين (-0.68, 0.88)
+        // العارضة الأفقية للحرف A: من (-0.38, 0.16) إلى (0.38, 0.16)
+        const leftCount = Math.floor(count * 0.42);
+        const rightCount = Math.floor(count * 0.42);
+        const barCount = Math.max(12, count - leftCount - rightCount);
+
+        for (let i = 0; i < leftCount; i++) {
+          const t = i / Math.max(1, leftCount - 1);
+          const x = cx + (0.68 * (1 - t) + 0.0 * t) * scale;
+          const y = cy + (0.88 * (1 - t) - 0.85 * t) * scale;
+          pts.push({
+            x: x + (Math.random() - 0.5) * 7,
+            y: y + (Math.random() - 0.5) * 7,
+            color: i % 3 === 0 ? '#22d3ee' : '#f472b6'
+          });
+        }
+
+        for (let i = 0; i < rightCount; i++) {
+          const t = i / Math.max(1, rightCount - 1);
+          const x = cx + (0.0 * (1 - t) - 0.68 * t) * scale;
+          const y = cy + (-0.85 * (1 - t) + 0.88 * t) * scale;
+          pts.push({
+            x: x + (Math.random() - 0.5) * 7,
+            y: y + (Math.random() - 0.5) * 7,
+            color: i % 3 === 0 ? '#f472b6' : '#fbbf24'
+          });
+        }
+
+        for (let i = 0; i < barCount; i++) {
+          const t = i / Math.max(1, barCount - 1);
+          const x = cx + (0.38 * (1 - t) - 0.38 * t) * scale;
+          const y = cy + 0.16 * scale;
+          pts.push({
+            x: x + (Math.random() - 0.5) * 6,
+            y: y + (Math.random() - 0.5) * 6,
+            color: '#22d3ee'
+          });
+        }
+
+        return pts;
+      }
+
+      function buildStars() {
+        const isMobile = width < 640;
+        const totalStars = isMobile ? 135 : 220;
+        const letterCount = isMobile ? 76 : 112;
+
+        const scale = Math.min(width, height) * (isMobile ? 0.14 : 0.13);
+        const cx = width * 0.5;
+        const cy = Math.min(height * 0.44, 340);
+        letterACenter = { x: cx, y: cy, radius: Math.max(68, scale * 0.95) };
+
+        const letterTargets = sampleLetterAPoints(letterCount, cx, cy, scale);
+
+        stars = [];
+        for (let i = 0; i < totalStars; i++) {
+          const isLetterStar = i < letterTargets.length;
+          const target = isLetterStar ? letterTargets[i] : null;
+          const palette = ['#ffffff', '#bae6fd', '#fbcfe8', '#fde68a', '#ddd6fe'];
+
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            size: isLetterStar ? (Math.random() * 1.9 + 1.8) : (Math.random() * 1.8 + 0.6),
+            twinklePhase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.015 + Math.random() * 0.03,
+            isLetterStar,
+            targetX: target ? target.x : 0,
+            targetY: target ? target.y : 0,
+            color: isLetterStar ? target.color : palette[i % palette.length]
+          });
+        }
+      }
+
+      function spawnShootingStar() {
+        if (shootingStars.length >= 2) return;
+        shootingStars.push({
+          x: Math.random() * width * 0.8 + width * 0.1,
+          y: Math.random() * height * 0.35 + 20,
+          vx: -(5 + Math.random() * 4.5),
+          vy: 2.6 + Math.random() * 2.5,
+          life: 1,
+          decay: 0.015 + Math.random() * 0.01
+        });
+      }
+
+      function spawnLetterBurst(originX, originY) {
+        const colors = ['#22d3ee', '#f472b6', '#fbbf24', '#c084fc'];
+        for (let i = 0; i < 65; i++) {
+          const angle = (Math.PI * 2 * i) / 65 + (Math.random() - 0.5) * 0.25;
+          const speed = 1.8 + Math.random() * 6.5;
+          burstParticles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            radius: 1.8 + Math.random() * 2.8,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.014,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function resizeStarCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        starCanvas.width = Math.floor(width * dpr);
+        starCanvas.height = Math.floor(height * dpr);
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildStars();
+      }
+
+      function drawSagittariusConstellation() {
+        if (!showConstellation || width < 420) return;
+
+        const pts = sagittariusNodes.map((n) => ({
+          x: n.nx * width,
+          y: n.ny * height,
+          label: n.label
+        }));
+
+        sCtx.save();
+        sCtx.strokeStyle = 'rgba(251, 191, 36, 0.22)';
+        sCtx.lineWidth = 1.1;
+        sCtx.setLineDash([4, 5]);
+
+        sagittariusEdges.forEach(([a, b]) => {
+          sCtx.beginPath();
+          sCtx.moveTo(pts[a].x, pts[a].y);
+          sCtx.lineTo(pts[b].x, pts[b].y);
+          sCtx.stroke();
+        });
+
+        sCtx.setLineDash([]);
+        pts.forEach((p, idx) => {
+          sCtx.beginPath();
+          sCtx.arc(p.x, p.y, idx === 0 ? 3.5 : 2.5, 0, Math.PI * 2);
+          sCtx.fillStyle = idx === 0 ? '#fbbf24' : 'rgba(253, 230, 138, 0.75)';
+          sCtx.fill();
+        });
+
+        sCtx.font = '600 11px Cairo, sans-serif';
+        sCtx.fillStyle = 'rgba(253, 230, 138, 0.45)';
+        sCtx.fillText('Sagittarius • 5 Dec 2002', pts[0].x, pts[0].y - 10);
+        sCtx.restore();
+      }
+
+      function renderStarSky() {
+        sCtx.clearRect(0, 0, width, height);
+
+        // رسم كوكبة القوس الخفيفة في الخلفية
+        drawSagittariusConstellation();
+
+        // تقليل شدة حرف A تلقائياً لما المستخدم ينزل تحت في الصفحة
+        const scrollFactor = Math.max(0.18, 1 - window.scrollY / (height * 0.75));
+
+        // تحريك ورسم النجوم ونقاط حرف A
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          st.twinklePhase += st.twinkleSpeed;
+          const twinkle = 0.55 + 0.45 * Math.sin(st.twinklePhase);
+
+          if (st.isLetterStar) {
+            // انجذاب سلس نحو موضع الحرف A
+            const dx = st.targetX - st.x;
+            const dy = st.targetY - st.y;
+            st.x += dx * 0.055;
+            st.y += dy * 0.055;
+
+            // تفاعل خفيف مع حركة المؤشر أو اللمس
+            if (pointer.active) {
+              const pdx = st.x - pointer.x;
+              const pdy = st.y - pointer.y;
+              const dist = Math.hypot(pdx, pdy);
+              if (dist < 75 && dist > 0.1) {
+                st.x += (pdx / dist) * 1.8;
+                st.y += (pdy / dist) * 1.8;
+              }
+            }
+
+            sCtx.save();
+            sCtx.globalAlpha = Math.min(1, twinkle * 0.95 * scrollFactor + 0.12);
+            sCtx.shadowBlur = 14;
+            sCtx.shadowColor = st.color;
+            sCtx.fillStyle = st.color;
+            sCtx.beginPath();
+            sCtx.arc(st.x, st.y, st.size, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.restore();
+          } else {
+            st.x += st.vx;
+            st.y += st.vy;
+
+            if (st.x < 0) st.x = width;
+            if (st.x > width) st.x = 0;
+            if (st.y < 0) st.y = height;
+            if (st.y > height) st.y = 0;
+
+            sCtx.save();
+            sCtx.globalAlpha = twinkle * 0.72;
+            sCtx.fillStyle = st.color;
+            sCtx.beginPath();
+            sCtx.arc(st.x, st.y, st.size, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.restore();
+          }
+        }
+
+        // رسم الشهب العابرة
+        if (Math.random() < 0.008) {
+          spawnShootingStar();
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const sh = shootingStars[i];
+          sh.x += sh.vx;
+          sh.y += sh.vy;
+          sh.life -= sh.decay;
+
+          if (sh.life <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+
+          sCtx.save();
+          sCtx.globalAlpha = Math.max(0, sh.life);
+          const grad = sCtx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 12, sh.y - sh.vy * 12);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.5, 'rgba(34, 211, 238, 0.65)');
+          grad.addColorStop(1, 'transparent');
+          sCtx.strokeStyle = grad;
+          sCtx.lineWidth = 2;
+          sCtx.beginPath();
+          sCtx.moveTo(sh.x, sh.y);
+          sCtx.lineTo(sh.x - sh.vx * 12, sh.y - sh.vy * 12);
+          sCtx.stroke();
+          sCtx.restore();
+        }
+
+        // رسم شرارات الانفجار عند النقر على حرف A
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          sCtx.save();
+          sCtx.globalAlpha = Math.max(0, p.alpha);
+          sCtx.shadowBlur = 12;
+          sCtx.shadowColor = p.color;
+          sCtx.fillStyle = p.color;
+          sCtx.beginPath();
+          sCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          sCtx.fill();
+          sCtx.restore();
+        }
+
+        requestAnimationFrame(renderStarSky);
+      }
+
+      // تفعيل حرف A والانتقال السلس لصورة آلاء
+      function triggerLetterAAction(originX, originY, shouldScroll = true) {
+        const bx = typeof originX === 'number' ? originX : letterACenter.x;
+        const by = typeof originY === 'number' ? originY : letterACenter.y;
+
+        if (SoundEngine.muted) {
+          SoundEngine.setMuted(false);
+        }
+        SoundEngine.playSparkleWhoosh();
+        spawnLetterBurst(bx, by);
+
+        // إعادة توزيع نقاط حرف A حول موضع النقر ثم عودتها للمركز
+        stars.forEach((st) => {
+          if (st.isLetterStar) {
+            st.x = bx + (Math.random() - 0.5) * 45;
+            st.y = by + (Math.random() - 0.5) * 45;
+          }
+        });
+
+        if (shouldScroll) {
+          setTimeout(() => {
+            const spotlight = document.getElementById('alaa-spotlight');
+            if (spotlight) {
+              spotlight.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            startTypewriter(true);
+          }, 340);
+        }
+      }
+
+      // أحداث الماوس واللمس على الكانفاس
+      starCanvas.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      });
+
+      starCanvas.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      starCanvas.addEventListener('click', (e) => {
+        const distToLetterA = Math.hypot(e.clientX - letterACenter.x, e.clientY - letterACenter.y);
+        if (distToLetterA <= letterACenter.radius * 1.25 && window.scrollY < height * 0.7) {
+          triggerLetterAAction(e.clientX, e.clientY, true);
+        } else {
+          spawnLetterBurst(e.clientX, e.clientY);
+        }
+      });
+
+      document.getElementById('startJourneyBtn').addEventListener('click', () => {
+        triggerLetterAAction(letterACenter.x, letterACenter.y, true);
+      });
+
+      document.getElementById('canvasLetterTrigger').addEventListener('click', () => {
+        triggerLetterAAction(letterACenter.x, letterACenter.y, true);
+      });
+
+      document.getElementById('toggleConstellationBtn').addEventListener('click', () => {
+        showConstellation = !showConstellation;
+        showToast(showConstellation ? 'تم إظهار خطوط كوكبة القوس ♐' : 'تم إخفاء خطوط الكوكبة');
+      });
+
+      // =====================================================================
+      // 3. بورتريه آلاء ورسالة الآلة الكاتبة (Typewriter)
+      // =====================================================================
+      const alaaImg = document.getElementById('alaaMainImg');
+      alaaImg.addEventListener('error', () => {
+        alaaImg.src = createFallbackPortrait('آلاء • A', 'f472b6');
+      }, { once: true });
+
+      const alaaLetterText =
+        'كل سنة وإنتي طيبة يا آلاء، ويا رب تكون سنة فرح وخير وراحة بال ليكي.\n\n' +
+        'إنتي مش مجرد صاحبة، إنتي أخت بجد وأجدع بنت عرفتها في حياتي؛ اللي مهما الدنيا لفت أو مشاغلنا كترت، عمرك ما بتتأخري لو حد احتاجك في حاجة ووقفتك دايماً جدعة وصادقة.\n\n' +
+        'ليكي غلاوة ومعزة خاصة جداً في قلبي، ومن كل قلبي بتمنى أشوفك دايماً مبسوطة ومرتاحة وضحكتك منورة الدنيا كلها. النهاردة يومك إنتي وبس ✨';
+
+      let typewriterTimer = null;
+      let typewriterStarted = false;
+
+      function startTypewriter(forceRestart = false) {
+        const target = document.getElementById('typewriterTarget');
+        if (!target) return;
+
+        if (typewriterStarted && !forceRestart) return;
+        typewriterStarted = true;
+
+        clearTimeout(typewriterTimer);
+        target.textContent = '';
+
+        let idx = 0;
+        function step() {
+          if (idx < alaaLetterText.length) {
+            target.textContent += alaaLetterText.charAt(idx);
+            idx++;
+            const ch = alaaLetterText.charAt(idx - 1);
+            const delay = ch === '\n' ? 140 : (ch === '،' || ch === '.') ? 75 : 28;
+            typewriterTimer = setTimeout(step, delay);
+          }
+        }
+        step();
+      }
+
+      function showFullLetterImmediately() {
+        clearTimeout(typewriterTimer);
+        typewriterStarted = true;
+        const target = document.getElementById('typewriterTarget');
+        if (target) {
+          target.textContent = alaaLetterText;
+        }
+      }
+
+      document.getElementById('replayTypewriterBtn').addEventListener('click', () => {
+        startTypewriter(true);
+      });
+
+      document.getElementById('instantTypewriterBtn').addEventListener('click', () => {
+        showFullLetterImmediately();
+      });
+
+      // بدء الآلة الكاتبة تلقائياً عند ظهور قسم آلاء في الشاشة
+      const spotlightObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            startTypewriter(false);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      spotlightObserver.observe(document.getElementById('alaa-spotlight'));
+
+      // =====================================================================
+      // 4. محطة "الرايقين": بلاطة دومينو 3D وعصير حسن
+      // =====================================================================
+      // أنماط نقاط الدومينو في شبكة 3x3 (مؤشرات الخلايا من 0 إلى 8)
+      const pipPatterns = {
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8]
+      };
+
+      function renderPipGrid(containerId, count) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        const activeIndices = pipPatterns[count] || [];
+
+        for (let i = 0; i < 9; i++) {
+          const cell = document.createElement('div');
+          cell.className = 'w-full h-full flex items-center justify-center';
+          if (activeIndices.includes(i)) {
+            const dot = document.createElement('span');
+            dot.className = 'pip-dot';
+            cell.appendChild(dot);
+          }
+          container.appendChild(cell);
+        }
+      }
+
+      renderPipGrid('dominoTopPips', 5);
+      renderPipGrid('dominoBottomPips', 6);
+
+      const dominoCard = document.getElementById('dominoFlipCard');
+      function flipDomino() {
+        dominoCard.classList.toggle('is-flipped');
+        SoundEngine.playDominoClack();
+        const isFlipped = dominoCard.classList.contains('is-flipped');
+        if (isFlipped) {
+          showToast('اتقلبت البلاطة! خروجة وعصير من عند حسن في انتظارك 🍹');
+        }
+      }
+
+      dominoCard.addEventListener('click', flipDomino);
+      dominoCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          flipDomino();
+        }
+      });
+
+      // أزرار عصير حسن
+      const juiceNotes = {
+        'مانجا حسن المثلجة 🥭': 'قوام مظبوط ومزاج عالي من أول رشفة ✨',
+        'فراولة فريش رايقة 🍓': 'طعم يفتح النفس في أحلى خروجة 🎀',
+        'قصب وليمون منعش 🍋': 'انتعاشة كاملة بعد ماتش دومينو حامي ❄️',
+        'كوكتيل الشلة الخاص 🍹': 'طبقات ألوان ومود رايق على شرف آلاء 🎉'
+      };
+
+      document.querySelectorAll('.juice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const flavor = btn.getAttribute('data-juice');
+          document.getElementById('juiceSelectedText').textContent = flavor;
+          document.getElementById('juiceNoteText').textContent =
+            juiceNotes[flavor] || 'عصير حسن جاهز في الخروجة الجاية ✨';
+          SoundEngine.playJuiceChime();
+          showToast(`تم اختيار ${flavor} من عند حسن`);
+        });
+      });
+
+      // =====================================================================
+      // 5. المفاجأة في الآخر: ظلال الشلة بعد الكلية + كونفيتي احتفالي
+      // =====================================================================
+      const squadMembers = [
+        {
+          id: 'alaa',
+          name: 'آلاء',
+          role: 'صاحبة العيد وأختنا الجدعة',
+          note: 'اللي يومنا النهاردة معمول عشان فرحتها وضحكتها.',
+          photo: 'https://files.catbox.moe/jbmajo.jpg',
+          accent: '#f472b6',
+          borderClass: 'neon-border-pink',
+          badgeText: 'نجمة اليوم'
+        },
+        {
+          id: 'heba',
+          name: 'هبة',
+          role: 'من أربعة الشلة بعد الكلية',
+          note: 'حضور وقرب يخلي اللمة دايماً ليها طعم تاني.',
+          photo: 'https://files.catbox.moe/rynmw9.jpg',
+          accent: '#22d3ee',
+          borderClass: 'neon-border-cyan',
+          badgeText: 'من الشلة'
+        },
+        {
+          id: 'mohamed',
+          name: 'محمد',
+          role: 'من أربعة الشلة بعد الكلية',
+          note: 'اللمة متكملش غير بوجوده وضحكاته في القعدة.',
+          photo: 'https://files.catbox.moe/kjokzp.jpg',
+          accent: '#fbbf24',
+          borderClass: 'neon-border-gold',
+          badgeText: 'من الشلة'
+        },
+        {
+          id: 'abdelrahman',
+          name: 'عبدالرحمن',
+          role: 'اللي عامل المفاجأة ودايماً معاكم',
+          note: 'من قلب شلتنا اللي فضلت مكملة بعد الكلية بحب ومعزة.',
+          photo: 'https://files.catbox.moe/526taf.jpg',
+          accent: '#c084fc',
+          borderClass: 'neon-border-pink',
+          badgeText: 'من الشلة'
+        }
+      ];
+
+      const squadGrid = document.getElementById('squadGrid');
+      const revealSilhouettesBtn = document.getElementById('revealSilhouettesBtn');
+      const illuminateAllBtn = document.getElementById('illuminateAllBtn');
+      const squadBlessingBox = document.getElementById('squadBlessingBox');
+
+      function buildSquadCards() {
+        squadGrid.innerHTML = '';
+
+        squadMembers.forEach((member) => {
+          const card = document.createElement('div');
+          card.className = `squad-card glass-card ${member.borderClass} p-4 flex flex-col items-center text-center transition-all duration-500 cursor-pointer`;
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', `نورِ صورة ${member.name}`);
+
+          const frame = document.createElement('div');
+          frame.className = 'relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-950/90 border border-white/10 mb-4';
+
+          const img = document.createElement('img');
+          img.src = member.photo;
+          img.alt = `صورة ${member.name}`;
+          img.className = 'silhouette-img w-full h-full object-cover object-center';
+          img.loading = 'lazy';
+          img.addEventListener('error', () => {
+            img.src = createFallbackPortrait(member.name, member.accent);
+          }, { once: true });
+
+          const badge = document.createElement('span');
+          badge.className = 'status-badge absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-950/85 border border-white/20 text-slate-200';
+          badge.textContent = 'ظل • اضغطي للنور';
+
+          frame.appendChild(img);
+          frame.appendChild(badge);
+
+          const nameEl = document.createElement('h3');
+          nameEl.className = 'text-xl font-black text-white';
+          nameEl.textContent = member.name;
+
+          const roleEl = document.createElement('p');
+          roleEl.className = 'text-xs font-bold text-cyan-200/90 mt-1';
+          roleEl.textContent = member.role;
+
+          const noteEl = document.createElement('p');
+          noteEl.className = 'text-xs text-slate-300 mt-2 leading-relaxed opacity-75 transition-opacity';
+          noteEl.textContent = member.note;
+
+          card.appendChild(frame);
+          card.appendChild(nameEl);
+          card.appendChild(roleEl);
+          card.appendChild(noteEl);
+
+          function revealThisMember() {
+            if (!card.classList.contains('revealed')) {
+              card.classList.add('revealed');
+              badge.textContent = `✨ ${member.badgeText}`;
+              badge.className = 'status-badge absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-pink-500/25 border border-pink-300/60 text-pink-100';
+              noteEl.classList.remove('opacity-75');
+              noteEl.classList.add('opacity-100', 'text-white');
+              SoundEngine.playCelebrationChord();
+              launchConfetti(45);
+            }
+          }
+
+          card.addEventListener('click', revealThisMember);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              revealThisMember();
+            }
+          });
+
+          squadGrid.appendChild(card);
+        });
+      }
+
+      buildSquadCards();
+
+      revealSilhouettesBtn.addEventListener('click', () => {
+        squadGrid.classList.remove('hidden');
+        squadGrid.classList.add('grid');
+        illuminateAllBtn.classList.remove('hidden');
+        squadBlessingBox.classList.remove('hidden');
+
+        if (SoundEngine.muted) {
+          SoundEngine.setMuted(false);
+        }
+        SoundEngine.playSparkleWhoosh();
+        showToast('ظهرت ظلال الأربعة بعد الكلية.. اضغطي على أي ظل أو على "نور الذكريات"');
+      });
+
+      illuminateAllBtn.addEventListener('click', () => {
+        const cards = squadGrid.querySelectorAll('.squad-card');
+        cards.forEach((card, index) => {
+          setTimeout(() => {
+            card.click();
+          }, index * 160);
+        });
+        setTimeout(() => {
+          launchConfetti(120);
+          SoundEngine.playCelebrationChord();
+        }, 450);
+      });
+
+      // =====================================================================
+      // 6. كانفاس الكونفيتي الاحتفالي
+      // =====================================================================
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+
+      function resizeConfettiCanvas() {
+        confettiCanvas.width = Math.floor(window.innerWidth * dpr);
+        confettiCanvas.height = Math.floor(window.innerHeight * dpr);
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function launchConfetti(count = 80) {
+        const colors = ['#22d3ee', '#f472b6', '#fbbf24', '#a855f7', '#34d399'];
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: Math.random() * width,
+            y: -15 - Math.random() * 120,
+            w: 6 + Math.random() * 7,
+            h: 4 + Math.random() * 5,
+            vx: (Math.random() - 0.5) * 3.5,
+            vy: 2.2 + Math.random() * 4.2,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.16,
+            color: colors[i % colors.length],
+            alpha: 1
+          });
+        }
+      }
+
+      function renderConfetti() {
+        cCtx.clearRect(0, 0, width, height);
+
+        for (let i = confettiPieces.length - 1; i >= 0; i--) {
+          const p = confettiPieces[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.y > height * 0.78) {
+            p.alpha -= 0.025;
+          }
+
+          if (p.y > height + 30 || p.alpha <= 0) {
+            confettiPieces.splice(i, 1);
+            continue;
+          }
+
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0, p.alpha);
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        }
+
+        requestAnimationFrame(renderConfetti);
+      }
+
+      // تهيئة الأحجام والبدء
+      window.addEventListener('resize', () => {
+        resizeStarCanvas();
+        resizeConfettiCanvas();
+      });
+
+      window.onload = function () {
+        resizeStarCanvas();
+        resizeConfettiCanvas();
+        renderStarSky();
+        renderConfetti();
+      };
+    })();
+  </script>
+</body>
+</html>
+```
